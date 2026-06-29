@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Generate Lesson | EduPlan AI{% endblock %}
+{% block content %}
+<div class="mb-4">
+  <p class="text-uppercase small text-secondary mb-1">Structured generation</p>
+  <h1 class="h3">Generate Lesson Plan</h1>
+</div>
+<form method="post" class="surface p-4">
+  <div class="row g-3">
+    {% set fields = [
+      ("subject", "Subject", "Science"),
+      ("grade", "Class", "8"),
+      ("board", "Board", "CBSE"),
+      ("medium", "Medium of Instruction", "English"),
+      ("topic", "Topic", "Photosynthesis"),
+      ("sub_topic", "Sub-topic", "Role of chlorophyll"),
+      ("duration", "Lesson Duration", "40"),
+      ("periods", "Number of Periods", "1"),
+      ("class_strength", "Class Strength", "45"),
+      ("language", "Language", "English"),
+      ("student_proficiency", "Student Proficiency", "Mixed"),
+      ("bloom_preference", "Bloom Level Preference", "Balanced")
+    ] %}
+    {% for name, label, placeholder in fields %}
+    <div class="col-md-4">
+      <label class="form-label" for="{{ name }}">{{ label }}</label>
+      <input class="form-control" id="{{ name }}" name="{{ name }}" placeholder="{{ placeholder }}" {% if name in ["subject","grade","board","topic","duration"] %}required{% endif %}>
+    </div>
+    {% endfor %}
+    <div class="col-md-4">
+      <label class="form-label" for="teaching_mode">Teaching Mode</label>
+      <select class="form-select" id="teaching_mode" name="teaching_mode">
+        <option value="classroom">Classroom</option>
+        <option value="online">Online</option>
+        <option value="hybrid">Hybrid</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="internet_available">Internet Available</label>
+      <select class="form-select" id="internet_available" name="internet_available"><option value="yes">Yes</option><option value="no">No</option></select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="projector_available">Projector Available</label>
+      <select class="form-select" id="projector_available" name="projector_available"><option value="yes">Yes</option><option value="no">No</option></select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="science_lab_available">Science Lab Available</label>
+      <select class="form-select" id="science_lab_available" name="science_lab_available"><option value="no">No</option><option value="yes">Yes</option></select>
+    </div>
+    <div class="col-md-12">
+      <label class="form-label" for="learning_objectives">Learning Objectives (optional)</label>
+      <textarea class="form-control" id="learning_objectives" name="learning_objectives" rows="2"></textarea>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="previous_lesson">Previous Lesson (optional)</label>
+      <textarea class="form-control" id="previous_lesson" name="previous_lesson" rows="3"></textarea>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="teaching_aids">Teaching Aids Available</label>
+      <textarea class="form-control" id="teaching_aids" name="teaching_aids" rows="3"></textarea>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="special_needs">Special Educational Needs</label>
+      <textarea class="form-control" id="special_needs" name="special_needs" rows="3"></textarea>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label" for="additional_instructions">Additional Teacher Instructions</label>
+      <textarea class="form-control" id="additional_instructions" name="additional_instructions" rows="3"></textarea>
+    </div>
+  </div>
+  <div class="mt-4 d-flex justify-content-end">
+    <button class="btn btn-primary btn-lg" type="submit">Generate Structured Lesson</button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,301 @@
+{
+  "lesson_overview": {
+    "title": "Photosynthesis: curriculum-aligned lesson",
+    "subject": "Science",
+    "class": "8",
+    "board": "CBSE",
+    "duration": "40 minutes",
+    "periods": 1,
+    "teaching_mode": "classroom",
+    "summary": "A structured lesson that helps learners understand Photosynthesis through inquiry, guided explanation, practice, and reflection."
+  },
+  "learning_objectives": [
+    "Recall key terms and prior ideas related to Photosynthesis.",
+    "Explain the main concepts of Photosynthesis using grade-appropriate language.",
+    "Apply understanding of Photosynthesis to a real classroom or local example.",
+    "Analyze evidence or examples to correct misconceptions about Photosynthesis."
+  ],
+  "prerequisite_knowledge": [
+    "Basic vocabulary and everyday observations connected to the topic.",
+    "Ability to participate in pair discussion and record short responses."
+  ],
+  "learning_outcomes": [
+    "Students describe the central idea of Photosynthesis.",
+    "Students complete a formative task showing application of Photosynthesis.",
+    "Students reflect on one misconception and one real-world connection."
+  ],
+  "bloom_mapping": {
+    "Remember": [
+      "Vocabulary quick check on Photosynthesis"
+    ],
+    "Understand": [
+      "Think-pair-share explanation of Photosynthesis"
+    ],
+    "Apply": [
+      "Use Photosynthesis in a familiar situation"
+    ],
+    "Analyze": [
+      "Compare examples and non-examples"
+    ],
+    "Evaluate": [
+      "Justify the best explanation using evidence"
+    ],
+    "Create": [
+      "Design a mini product, model, question set, or poster"
+    ]
+  },
+  "competency_mapping": {
+    "Knowledge competencies": [
+      "Conceptual vocabulary and facts about Photosynthesis"
+    ],
+    "Skill competencies": [
+      "Observation, explanation, recording, and questioning"
+    ],
+    "Application competencies": [
+      "Connecting classroom learning to real-world contexts"
+    ],
+    "Critical Thinking": [
+      "Distinguishing evidence from assumption"
+    ],
+    "Communication": [
+      "Explaining reasoning orally and in writing"
+    ],
+    "Collaboration": [
+      "Role-based group task"
+    ],
+    "Creativity": [
+      "Creating a summary artifact or solution"
+    ]
+  },
+  "introduction": {
+    "hook": "Begin with a familiar observation, image, object, or question connected to Photosynthesis.",
+    "prior_knowledge_prompt": "What do you already know about Photosynthesis, and where have you seen it?"
+  },
+  "teaching_strategy": {
+    "approach": "Inquiry-led explanation with guided practice, collaboration, and formative assessment.",
+    "rule_constraints": [
+      "Avoid live online tools; use offline resources and teacher-prepared material."
+    ]
+  },
+  "concept_explanation": [
+    {
+      "point": "Core idea",
+      "description": "Explain the central concept of Photosynthesis with simple examples."
+    },
+    {
+      "point": "Evidence",
+      "description": "Use observation, text, diagram, or teacher demonstration to support the explanation."
+    },
+    {
+      "point": "Misconception repair",
+      "description": "Contrast correct and incorrect examples to clarify understanding."
+    }
+  ],
+  "class_activities": [
+    {
+      "name": "Entry ticket",
+      "description": "Students answer one recall question about Photosynthesis.",
+      "bloom_level": "Remember",
+      "minutes": 4
+    },
+    {
+      "name": "Guided inquiry",
+      "description": "Students inspect an example and infer the main idea of Photosynthesis.",
+      "bloom_level": "Understand",
+      "minutes": 10
+    },
+    {
+      "name": "Application task",
+      "description": "Students solve a local or classroom problem using Photosynthesis.",
+      "bloom_level": "Apply",
+      "minutes": 12
+    },
+    {
+      "name": "Evidence discussion",
+      "description": "Groups compare answers and justify reasoning.",
+      "bloom_level": "Evaluate",
+      "minutes": 8
+    }
+  ],
+  "collaborative_activity": {
+    "name": "Role-based group reasoning",
+    "steps": [
+      "Assign roles",
+      "Discuss evidence",
+      "Prepare one shared explanation",
+      "Present in one minute"
+    ],
+    "bloom_level": "Analyze"
+  },
+  "hands_on_activity": {
+    "name": "Observe, record, explain: Photosynthesis",
+    "materials": "Board, notebook, local objects, printed prompt",
+    "bloom_level": "Apply"
+  },
+  "real_world_application": "Students identify one local, home, community, or current example where Photosynthesis matters.",
+  "reflection_questions": [
+    "What changed in your understanding of Photosynthesis today?",
+    "Which activity helped you learn best, and why?",
+    "What question do you still have?"
+  ],
+  "assessment": {
+    "items": [
+      {
+        "type": "MCQ",
+        "difficulty": "easy",
+        "question": "Which statement best describes Photosynthesis?",
+        "answer": "The option that matches the taught concept."
+      },
+      {
+        "type": "Short Answer",
+        "difficulty": "medium",
+        "question": "Explain Photosynthesis in your own words.",
+        "answer": "A clear concept explanation with one example."
+      },
+      {
+        "type": "Application",
+        "difficulty": "medium",
+        "question": "Give one real-life example of Photosynthesis.",
+        "answer": "Any valid contextual example."
+      },
+      {
+        "type": "HOT Question",
+        "difficulty": "hard",
+        "question": "How would you test or verify an idea about Photosynthesis?",
+        "answer": "A reasoned method using evidence."
+      },
+      {
+        "type": "True/False",
+        "difficulty": "easy",
+        "question": "Photosynthesis can be understood only by memorization.",
+        "answer": "False"
+      },
+      {
+        "type": "Fill in the blanks",
+        "difficulty": "easy",
+        "question": "The key idea in Photosynthesis is ________.",
+        "answer": "Context-specific concept term"
+      },
+      {
+        "type": "Matching",
+        "difficulty": "medium",
+        "question": "Match vocabulary to meaning.",
+        "answer": "Teacher answer key based on terms used"
+      }
+    ],
+    "rubric": [
+      {
+        "criteria": "Concept accuracy",
+        "levels": "Beginning / Developing / Proficient / Advanced"
+      },
+      {
+        "criteria": "Evidence and examples",
+        "levels": "Missing / Limited / Relevant / Insightful"
+      },
+      {
+        "criteria": "Communication",
+        "levels": "Unclear / Basic / Clear / Precise"
+      }
+    ]
+  },
+  "homework": {
+    "task": "Interview a family member or observe your surroundings to find one example related to Photosynthesis.",
+    "submission": "Short paragraph, sketch, or audio explanation.",
+    "bloom_level": "Apply"
+  },
+  "extension_activity": "Advanced learners create a short explanation product or investigation question for peers.",
+  "teacher_reflection": [
+    "Which objective was most successfully achieved?",
+    "Which misconception needs reteaching?",
+    "How should the next lesson adapt based on assessment evidence?"
+  ],
+  "resources": [
+    "Curriculum learning outcomes",
+    "Teacher-created examples",
+    "Board or chart paper",
+    "Worksheet and assessment prompts"
+  ],
+  "timeline": [
+    {
+      "phase": "Introduction and prior knowledge",
+      "minutes": 6
+    },
+    {
+      "phase": "Inquiry and concept explanation",
+      "minutes": 12
+    },
+    {
+      "phase": "Collaborative or hands-on activity",
+      "minutes": 14
+    },
+    {
+      "phase": "Assessment",
+      "minutes": 6
+    },
+    {
+      "phase": "Reflection and homework",
+      "minutes": 2
+    }
+  ],
+  "common_misconceptions": [
+    {
+      "misconception": "Photosynthesis is only a memorized fact.",
+      "correction": "Use examples and application tasks to build conceptual understanding."
+    },
+    {
+      "misconception": "One answer format proves understanding.",
+      "correction": "Allow oral, written, visual, and practical demonstrations."
+    }
+  ],
+  "differentiated_instruction": {
+    "support": [
+      "Provide vocabulary cards",
+      "Pair with a supportive peer",
+      "Allow oral responses and diagrams"
+    ],
+    "standard": [
+      "Complete guided practice and assessment set",
+      "Explain reasoning in two or three sentences"
+    ],
+    "extension": [
+      "Design a challenge question",
+      "Compare the topic with a related concept",
+      "Create a mini teaching aid"
+    ]
+  },
+  "cross_curricular_connections": [
+    "Language: explanation writing",
+    "Mathematics: data or sequencing where relevant",
+    "Art: concept diagram"
+  ],
+  "digital_resources": [
+    "Offline slideshow if projector is available",
+    "Printed worksheet",
+    "Board-based diagram"
+  ],
+  "worksheet": {
+    "practice_questions": [
+      "Define Photosynthesis.",
+      "Draw or label a diagram connected to Photosynthesis.",
+      "Explain one example."
+    ],
+    "vocabulary": [
+      "key term",
+      "example",
+      "evidence",
+      "application"
+    ],
+    "reflection": "Write one thing you understood and one question you still have about Photosynthesis.",
+    "diagram_labelling": "Teacher may add a topic-specific diagram before printing.",
+    "concept_mapping": "Create a concept map linking Photosynthesis to examples and outcomes.",
+    "word_search": [
+      "TERM",
+      "IDEA",
+      "EVIDENCE"
+    ],
+    "crossword": "Use vocabulary terms as crossword clues.",
+    "creative_tasks": [
+      "Create a poster or comic explaining Photosynthesis."
+    ]
+  }
+}

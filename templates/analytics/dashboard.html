@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Analytics | EduPlan AI{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Analytics</h1>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="metric"><span>{{ lessons|length }}</span><p>Lessons created</p></div></div>
+  <div class="col-md-4"><div class="metric"><span>{{ subjects|length }}</span><p>Subjects taught</p></div></div>
+  <div class="col-md-4"><div class="metric"><span>{{ time_saved }}</span><p>Estimated minutes saved</p></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <section class="surface p-4">
+      <h2 class="h5">Bloom Distribution</h2>
+      {% for level, count in bloom.items() %}
+      <div class="d-flex align-items-center gap-3 mb-2">
+        <span class="label-fixed">{{ level }}</span>
+        <div class="progress flex-grow-1"><div class="progress-bar" style="width: {{ [count * 12, 100]|min }}%">{{ count }}</div></div>
+      </div>
+      {% else %}
+      <p class="text-secondary">Generate lessons to populate Bloom analytics.</p>
+      {% endfor %}
+    </section>
+  </div>
+  <div class="col-lg-6">
+    <section class="surface p-4">
+      <h2 class="h5">Frequently Used Activities</h2>
+      {% for name, count in activities %}
+      <p class="d-flex justify-content-between border-bottom pb-2"><span>{{ name }}</span><strong>{{ count }}</strong></p>
+      {% else %}
+      <p class="text-secondary">Activity analytics will appear here.</p>
+      {% endfor %}
+    </section>
+  </div>
+</div>
+{% endblock %}

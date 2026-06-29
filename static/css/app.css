@@ -1,0 +1,153 @@
+:root {
+  --ink: #1f2937;
+  --muted: #667085;
+  --line: #d8dee8;
+  --paper: #ffffff;
+  --backdrop: #f4f7fb;
+  --primary: #2454a6;
+  --accent: #16836b;
+}
+
+body {
+  background: var(--backdrop);
+  color: var(--ink);
+}
+
+.navbar-brand {
+  color: var(--primary);
+}
+
+.page-band {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.surface,
+.metric,
+.lesson-card,
+.lesson-sidebar,
+.content-section,
+.evidence-item {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.metric {
+  padding: 1.25rem;
+}
+
+.metric span {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.metric p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.lesson-card {
+  color: inherit;
+  display: block;
+  min-height: 118px;
+  padding: 1rem;
+  text-decoration: none;
+}
+
+.lesson-card strong,
+.lesson-card span,
+.lesson-card small {
+  display: block;
+}
+
+.lesson-card span,
+.lesson-card small {
+  color: var(--muted);
+  margin-top: .45rem;
+}
+
+.lesson-shell {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.lesson-sidebar {
+  align-self: start;
+  padding: 1rem;
+  position: sticky;
+  top: 88px;
+}
+
+.lesson-main {
+  min-width: 0;
+}
+
+.content-section {
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+.content-section h2 {
+  font-size: 1rem;
+  margin-bottom: .75rem;
+}
+
+pre {
+  background: #f8fafc;
+  border: 1px solid #e8edf5;
+  border-radius: 6px;
+  margin: 0;
+  max-height: 460px;
+  overflow: auto;
+  padding: .8rem;
+  white-space: pre-wrap;
+}
+
+.evidence-item {
+  min-height: 180px;
+  padding: 1rem;
+}
+
+.evidence-item span,
+.evidence-item small {
+  color: var(--muted);
+  display: block;
+}
+
+.json-editor {
+  font-family: Consolas, monospace;
+  min-height: 620px;
+}
+
+.scorebar {
+  height: 1.45rem;
+}
+
+.progress-bar {
+  background-color: var(--accent);
+}
+
+.label-fixed {
+  width: 110px;
+}
+
+@media (max-width: 900px) {
+  .lesson-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-sidebar {
+    position: static;
+  }
+
+  .page-band {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.topic }} | EduPlan AI{% endblock %}
+{% block content %}
+<div class="lesson-shell">
+  <aside class="lesson-sidebar">
+    <a class="btn btn-outline-secondary btn-sm mb-3" href="{{ url_for('lesson.index') }}">Back</a>
+    <h1 class="h5">{{ lesson.topic }}</h1>
+    <p class="text-secondary small">{{ lesson.subject }} · {{ lesson.grade }} · {{ lesson.board }}</p>
+    <div class="d-grid gap-2 mb-3">
+      <a class="btn btn-primary btn-sm" href="{{ url_for('exports.export_lesson', lesson_id=lesson.id, fmt='pdf') }}">Export PDF</a>
+      <a class="btn btn-outline-primary btn-sm" href="{{ url_for('exports.export_lesson', lesson_id=lesson.id, fmt='docx') }}">Export DOCX</a>
+      <a class="btn btn-outline-primary btn-sm" href="{{ url_for('exports.export_lesson', lesson_id=lesson.id, fmt='pptx') }}">Export PPTX</a>
+      <a class="btn btn-outline-primary btn-sm" href="{{ url_for('exports.export_lesson', lesson_id=lesson.id, fmt='json') }}">Export JSON</a>
+    </div>
+    <form action="{{ url_for('teaching_templates.save_from_lesson', lesson_id=lesson.id) }}" method="post" class="mb-3">
+      <input class="form-control form-control-sm mb-2" name="name" placeholder="Template name">
+      <select class="form-select form-select-sm mb-2" name="template_type">
+        <option>Lesson</option><option>Assessment</option><option>Activity</option><option>Rubric</option>
+      </select>
+      <button class="btn btn-outline-secondary btn-sm w-100">Save Template</button>
+    </form>
+    <h2 class="h6">Regenerate</h2>
+    <div class="d-grid gap-2">
+      {% for section in ["class_activities", "assessment", "worksheet", "homework", "differentiated_instruction"] %}
+      <form method="post" action="{{ url_for('lesson.regenerate', lesson_id=lesson.id, section=section) }}">
+        <button class="btn btn-light btn-sm w-100" type="submit">{{ section.replace("_", " ").title() }}</button>
+      </form>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <section class="lesson-main">
+    <ul class="nav nav-tabs" id="lessonTabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#plan" type="button">Plan</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#evidence" type="button">Evidence</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#scores" type="button">Compliance</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#editor" type="button">Editor</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#versions" type="button">Versions</button></li>
+    </ul>
+    <div class="tab-content pt-3">
+      <div class="tab-pane fade show active" id="plan">
+        {% for key, value in lesson.current_content.items() %}
+        <section class="content-section">
+          <h2>{{ key.replace("_", " ").title() }}</h2>
+          <pre>{{ value | tojson(indent=2) }}</pre>
+        </section>
+        {% endfor %}
+      </div>
+      <div class="tab-pane fade" id="evidence">
+        <div class="row g-3">
+          {% for item in lesson.evidence %}
+          <div class="col-lg-6">
+            <div class="evidence-item">
+              <strong>{{ item.source }}</strong>
+              <span>{{ item.section }}</span>
+              <p>{{ item.excerpt }}</p>
+              <small>Relevance {{ "%.0f"|format(item.relevance * 100) }}%</small>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="tab-pane fade" id="scores">
+        <div class="row g-3">
+          {% for label, score in lesson.compliance.items() %}
+          <div class="col-md-6">
+            <label class="form-label">{{ label }}</label>
+            <div class="progress scorebar" role="progressbar" aria-valuenow="{{ score }}" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width: {{ score }}%">{{ score }}%</div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <hr>
+        <h2 class="h5">Validation</h2>
+        <p class="text-secondary">Status: {{ "Passed" if lesson.validation_report.passed else "Needs review" }}</p>
+        {% for issue in lesson.validation_report.issues %}
+        <div class="alert alert-warning py-2">{{ issue.section }}: {{ issue.message }}</div>
+        {% else %}
+        <div class="alert alert-success py-2">No blocking validation issues found.</div>
+        {% endfor %}
+      </div>
+      <div class="tab-pane fade" id="editor">
+        <form method="post" action="{{ url_for('lesson.edit', lesson_id=lesson.id) }}">
+          <textarea class="form-control json-editor" name="content">{{ lesson.current_content | tojson(indent=2) }}</textarea>
+          <div class="d-flex justify-content-end mt-3">
+            <button class="btn btn-primary">Save Edited JSON</button>
+          </div>
+        </form>
+      </div>
+      <div class="tab-pane fade" id="versions">
+        <div class="table-responsive surface">
+          <table class="table mb-0">
+            <thead><tr><th>Version</th><th>Change</th><th>Created</th><th></th></tr></thead>
+            <tbody>
+              {% for version in lesson.versions %}
+              <tr>
+                <td>{{ version.version_number }}</td>
+                <td>{{ version.change_note }}</td>
+                <td>{{ version.created_at.strftime("%d %b %Y, %H:%M") }}</td>
+                <td class="text-end">
+                  <form method="post" action="{{ url_for('lesson.restore', lesson_id=lesson.id, version_id=version.id) }}">
+                    <button class="btn btn-outline-secondary btn-sm">Restore</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

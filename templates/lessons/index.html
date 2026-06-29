@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Lessons | EduPlan AI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">Lessons</h1>
+  <a class="btn btn-primary" href="{{ url_for('lesson.new') }}">Generate</a>
+</div>
+<div class="table-responsive surface">
+  <table class="table align-middle mb-0">
+    <thead><tr><th>Topic</th><th>Subject</th><th>Class</th><th>Board</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for lesson in lessons %}
+      <tr>
+        <td>{{ lesson.topic }}</td>
+        <td>{{ lesson.subject }}</td>
+        <td>{{ lesson.grade }}</td>
+        <td>{{ lesson.board }}</td>
+        <td><span class="badge text-bg-light">{{ lesson.status }}</span></td>
+        <td class="text-end"><a class="btn btn-outline-primary btn-sm" href="{{ url_for('lesson.detail', lesson_id=lesson.id) }}">Open</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="text-secondary">No lessons created yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

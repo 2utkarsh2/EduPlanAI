@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Knowledge Base | EduPlan AI{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <h1 class="h3 mb-3">Knowledge Base</h1>
+    <form class="surface p-4" method="post" enctype="multipart/form-data">
+      <label class="form-label">PDF Document</label>
+      <input class="form-control mb-3" type="file" name="document" accept=".pdf" required>
+      <label class="form-label">Title</label>
+      <input class="form-control mb-3" name="title">
+      <label class="form-label">Category</label>
+      <select class="form-select mb-3" name="category">
+        <option>NEP 2020</option><option>NCF 2023</option><option>CBSE Curriculum</option><option>NCERT Handbook</option><option>Assessment Guidelines</option>
+      </select>
+      <label class="form-label">Board</label>
+      <input class="form-control mb-3" name="board">
+      <label class="form-label">Subject</label>
+      <input class="form-control mb-3" name="subject">
+      <button class="btn btn-primary w-100">Upload and Index</button>
+    </form>
+  </div>
+  <div class="col-lg-8">
+    <div class="surface table-responsive">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>Title</th><th>Category</th><th>Chunks</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for doc in documents %}
+          <tr>
+            <td>{{ doc.title }}</td><td>{{ doc.category }}</td><td>{{ doc.chunk_count }}</td>
+            <td><span class="badge {{ 'text-bg-success' if doc.indexed else 'text-bg-warning' }}">{{ "Indexed" if doc.indexed else "Stored" }}</span></td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="text-secondary">No knowledge documents uploaded yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | EduPlan AI{% endblock %}
+{% block content %}
+<section class="page-band">
+  <div>
+    <p class="text-uppercase small text-secondary mb-1">Teacher Workspace</p>
+    <h1 class="h3 mb-2">Curriculum-aware lesson planning</h1>
+    <p class="text-secondary mb-0">Generate structured plans, validate them, edit sections, and export classroom-ready material.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('lesson.new') }}">Generate Lesson Plan</a>
+</section>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="metric"><span>{{ counts.lessons }}</span><p>Lessons created</p></div></div>
+  <div class="col-md-4"><div class="metric"><span>{{ counts.documents }}</span><p>Knowledge documents</p></div></div>
+  <div class="col-md-4"><div class="metric"><span>{{ counts.templates }}</span><p>Saved templates</p></div></div>
+</div>
+
+<section>
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="h5 mb-0">Recent Lessons</h2>
+    <a href="{{ url_for('lesson.index') }}" class="btn btn-outline-secondary btn-sm">View all</a>
+  </div>
+  <div class="row g-3">
+    {% for lesson in lessons %}
+    <div class="col-md-6 col-xl-4">
+      <a class="lesson-card" href="{{ url_for('lesson.detail', lesson_id=lesson.id) }}">
+        <strong>{{ lesson.topic }}</strong>
+        <span>{{ lesson.subject }} · {{ lesson.grade }} · {{ lesson.board }}</span>
+        <small>{{ lesson.updated_at.strftime("%d %b %Y, %H:%M") }}</small>
+      </a>
+    </div>
+    {% else %}
+    <p class="text-secondary">No lessons yet. Start with the generation form.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

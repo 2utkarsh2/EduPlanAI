@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Templates | EduPlan AI{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Template Library</h1>
+<div class="row g-3">
+  {% for template in templates %}
+  <div class="col-md-6 col-xl-4">
+    <div class="lesson-card">
+      <strong>{{ template.name }}</strong>
+      <span>{{ template.template_type }} · {{ template.subject or "Any subject" }}</span>
+      <small>{{ template.created_at.strftime("%d %b %Y") }}</small>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-secondary">Save lessons, assessments, activities, and rubrics as templates from a lesson page.</p>
+  {% endfor %}
+</div>
+{% endblock %}
